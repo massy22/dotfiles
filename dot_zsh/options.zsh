@@ -225,6 +225,12 @@ function make() {
 
 ## Completion configuration
 #
+# `brew shellenv` exports FPATH, and zsh prefers an inherited FPATH over its
+# built-in fpath. A tmux server started before `brew upgrade zsh` then hands
+# every new pane the removed Cellar/zsh/<old>/share/zsh/functions, and
+# compinit, colors and add-zsh-hook all go missing. Keep it shell-local: the
+# built-in fpath already carries Homebrew's site-functions.
+typeset +x FPATH
 fpath=(~/.zsh $fpath)
 autoload -Uz compinit && compinit
 
