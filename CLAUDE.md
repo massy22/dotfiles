@@ -109,8 +109,9 @@ Claude Code feeds it on stdin carries the model, context window, cost and
   `cachedUsageUtilization` instead, which `/usage` writes and nothing else
   refreshes, hence the age beside the bar and no bar until `/usage` has been
   opened once. Look for `utilization.limits[]` with `kind: weekly_scoped` and
-  a `scope.model.display_name`; the `percent` there is already 0-100, while
-  the utilisation figures on stdin are fractions.
+  a `scope.model.display_name`; the `percent` there is 0-100, the same scale
+  as `rate_limits.*.used_percentage` on stdin. The one fraction on stdin is
+  `prompt_cache.hit_ratio`.
 
 The BigQuery lines are Vertex-only, and gated on the session actually running
 on Vertex. The export receives rows for Vertex traffic and nothing else, so a
