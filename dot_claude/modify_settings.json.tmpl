@@ -40,6 +40,12 @@ current=$(printf '%s' "$current" | jq '
   | if .env == {} then del(.env) else . end
 ')
 
+# voiceEnabled は 2.1.92 で voice オブジェクトに置き換わった旧キー。defaults
+# から外すだけでは上の素通しで残るので、voice.enabled があるときだけ消す。
+current=$(printf '%s' "$current" | jq '
+  if (.voice | type) == "object" and (.voice | has("enabled")) then del(.voiceEnabled) else . end
+')
+
 defaults=$(
   cat <<'JSON'
 {
@@ -53,8 +59,7 @@ defaults=$(
   "voice": {
     "enabled": true,
     "mode": "hold"
-  },
-  "voiceEnabled": true
+  }
 }
 JSON
 )
