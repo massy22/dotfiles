@@ -60,7 +60,9 @@ A session reports its state to the tmux status line, so a window waiting for
 input is visible from any other window. Three pieces have to agree:
 
 - `dot_claude/modify_settings.json.tmpl` registers hooks on
-  `UserPromptSubmit`, `Notification`, `Stop`, and `SessionEnd`.
+  `UserPromptSubmit`, `Notification`, `Stop`, `StopFailure`, and
+  `SessionEnd`. A turn that ends on an API error fires `StopFailure` instead
+  of `Stop`, so without it the window stays `busy`; it maps to `wait`.
 - `dot_claude/executable_tmux-claude-state.sh` writes `busy`, `wait`, or
   `done` into the tmux *window* option `@cc` for `$TMUX_PANE`, or clears it.
   It no-ops outside tmux.

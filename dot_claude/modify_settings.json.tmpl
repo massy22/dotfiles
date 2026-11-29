@@ -223,7 +223,11 @@ managed=$(
   {{- /* tmux のステータスラインに Claude Code の状態を出すための hook。
        ~/.claude/tmux-claude-state.sh がウィンドウオプション @cc を書き、
        dot_tmux.conf の window-status-format がそれを表示する。
-       args を使う exec 形式では ~ が展開されないのでシェル形式で書く。 */}}
+       args を使う exec 形式では ~ が展開されないのでシェル形式で書く。
+       API エラー (レート制限・529 など) で終わったターンには Stop ではなく
+       StopFailure だけが走る。拾わないと @cc が busy のまま残るので、再送が
+       要る状態として wait にする。elicitation_* は MCP サーバーがフォーム入力や
+       ブラウザでの認証を待っている状態で、これも入力待ち。 */}}
   "hooks": {
     "UserPromptSubmit": [
       {
@@ -234,7 +238,7 @@ managed=$(
     ],
     "Notification": [
       {
-        "matcher": "permission_prompt|idle_prompt|agent_needs_input",
+        "matcher": "permission_prompt|idle_prompt|agent_needs_input|elicitation_dialog|elicitation_url_dialog",
         "hooks": [
           { "type": "command", "command": "~/.claude/tmux-claude-state.sh wait" }
         ]
@@ -244,6 +248,13 @@ managed=$(
       {
         "hooks": [
           { "type": "command", "command": "~/.claude/tmux-claude-state.sh done" }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          { "type": "command", "command": "~/.claude/tmux-claude-state.sh wait" }
         ]
       }
     ],

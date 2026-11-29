@@ -157,7 +157,8 @@ window that is waiting for you is visible from any other window.
   `.claude/tmux-claude-state.sh`, which stores the state in the tmux
   window option `@cc`.
 - `.tmux.conf` renders `@cc` next to the window index:
-  orange `●` waiting for approval or input, green `●` response finished,
+  orange `●` waiting for approval or input (or stopped on an API error),
+  green `●` response finished,
   blue `◌` still working.
 - `prefix + C-j` jumps to the waiting window (falling back to a finished
   one) via `.local/bin/tmux-claude-next`.
