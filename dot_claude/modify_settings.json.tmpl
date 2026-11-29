@@ -199,8 +199,10 @@ managed=$(
            - open: ファイル/URL を既定アプリで開くだけで状態を変えない
            - xargs: 単独では無害なパイプ補助
          ask に残すもの (外向き・破壊的・サプライチェーン): curl, gh api,
-         gh pr create/edit, git push/checkout/clean/reset/rebase, go get,
-         mv(既存ファイル上書きの恐れ), rm, osascript。
+         gh pr create/edit, git push/checkout/clean/reset/rebase/restore,
+         go get, mv(既存ファイル上書きの恐れ), rm, osascript。
+         git restore は git checkout -- <path> と同じく作業ツリーの変更を
+         破棄するので、checkout だけ止めて restore を素通しにしない。
          WebFetch は bare では ask に入れない。ask は allow より優先され
          specificity も効かないので、bare WebFetch を ask に置くと上の信頼
          ドメイン allow が死ぬため。非信頼ドメインはモードデフォルト任せ。 */}}
@@ -214,6 +216,7 @@ managed=$(
       "Bash(git push:*)",
       "Bash(git rebase:*)",
       "Bash(git reset:*)",
+      "Bash(git restore:*)",
       "Bash(go get:*)",
       "Bash(mv:*)",
       "Bash(osascript:*)",
